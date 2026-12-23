@@ -4,6 +4,14 @@
 import { NEGOCIO, SEO, MODO_PREAPERTURA, mapaComoLlegarUrl } from '../src/config/negocio.js';
 import { EMPLEO, RUTA_EMPLEO, SEO_EMPLEO } from '../src/config/empleo.js';
 
+// Carta digital (/carta): página para el QR de las mesas
+const RUTA_CARTA = '/carta/';
+const SEO_CARTA = {
+  titulo: `Carta · ${NEGOCIO.nombre} · El Ejido`,
+  descripcion: 'Cafés de especialidad, tartas de obrador propio, tostadas, zumos naturales y sándwiches. Consulta la carta de Koh Tao Café en El Ejido.',
+  imagen: SEO.imagen,
+};
+
 const REDES_GENERICAS = /^https:\/\/www\.(instagram|facebook)\.com\/?$/;
 const urlAbsoluta = ruta => `${NEGOCIO.sitioUrl}${ruta}`;
 
@@ -72,6 +80,9 @@ const jsonLd = (datos) => ({ tag: 'script', attrs: { type: 'application/ld+json'
 // Datos de cada página (clave: ruta del HTML en el proyecto)
 function datosPagina(rutaHtml) {
   const oferta = EMPLEO.activa ? [datosOfertaEmpleo()] : [];
+  if (rutaHtml.startsWith(RUTA_CARTA)) {
+    return { ...SEO_CARTA, ruta: RUTA_CARTA, estructurados: [], dimensionesImagen: ['1200', '630'] };
+  }
   if (rutaHtml.startsWith(RUTA_EMPLEO)) {
     return { ...SEO_EMPLEO, ruta: RUTA_EMPLEO, estructurados: oferta, dimensionesImagen: ['919', '1378'] };
   }
@@ -124,6 +135,7 @@ export default function seoPlugin() {
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           `  <url><loc>${urlAbsoluta('/')}</loc><lastmod>${hoy}</lastmod></url>\n` +
           `  <url><loc>${urlAbsoluta(RUTA_EMPLEO)}</loc><lastmod>${hoy}</lastmod></url>\n` +
+          `  <url><loc>${urlAbsoluta(RUTA_CARTA)}</loc><lastmod>${hoy}</lastmod></url>\n` +
           '</urlset>\n',
       });
     },

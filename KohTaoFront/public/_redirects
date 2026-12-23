@@ -1,3 +1,6 @@
 # Enlaces cortos a la oferta de empleo (los leen Netlify y Cloudflare Pages)
 /empleo   /trabaja-con-nosotros/   301
 /trabajo  /trabaja-con-nosotros/   301
+
+# Atajos a la carta digital (para el QR de las mesas)
+/menu   /carta/   301

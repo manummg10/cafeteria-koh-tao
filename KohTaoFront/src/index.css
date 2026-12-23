@@ -20,3 +20,13 @@
     letter-spacing: 1px;
   }
 }
+/* Carta digital (/carta) */
+@theme {
+  --font-carta: 'Jost', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-script: 'Parisienne', 'Brush Script MT', cursive;
+}
+.font-carta h1, .font-carta h2, .font-carta h3 { font-family: var(--font-carta); letter-spacing: normal; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+html:has(.font-carta) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html:has(.font-carta) { scroll-behavior: auto; } }

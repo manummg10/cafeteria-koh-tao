@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import seoPlugin from './seo/vitePluginSeo.js'
 
 // https://vite.dev/config/
-// Dos páginas: la portada y la oferta de empleo (HTML propio para que al compartir el enlace se vea su vista previa)
+// Tres páginas: la portada, la oferta de empleo y la carta digital (HTML propio para que al compartir el enlace se vea su vista previa)
 export default defineConfig({
   plugins: [react(), seoPlugin()],
   build: {
@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         empleo: resolve(import.meta.dirname, 'trabaja-con-nosotros/index.html'),
+        carta: resolve(import.meta.dirname, 'carta/index.html'),
       },
     },
   },

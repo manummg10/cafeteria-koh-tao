@@ -60,3 +60,12 @@ Se genera solo en cada build con `KohTaoFront/seo/vitePluginSeo.js`, a partir de
 Si se compra dominio propio, basta con cambiar `NEGOCIO.sitioUrl`.
 
 **Google Search Console** (una vez): https://search.google.com/search-console → Añadir propiedad → *Prefijo de URL* `https://cafeteriakohtao.pages.dev/` → verificar con **Etiqueta HTML** (copia el valor de `content` y se añade a `index.html`) → Sitemaps → enviar `sitemap.xml` → Inspección de URLs → *Solicitar indexación*.
+
+## Carta digital (/carta)
+
+Página aparte con la carta, pensada para el **QR de las mesas**: https://cafeteriakohtao.pages.dev/carta/ (atajo: `/menu`).
+- Estilo oscuro con acentos dorados, barra de categorías fija que marca la sección que estás viendo, español / inglés, leyenda de iconos (recomendado, obrador propio, invierno, verano, vegano, sin gluten) y bloque "Visítanos" con cómo llegar.
+- Todo el contenido está en `KohTaoFront/src/config/carta.js` (destacado del mes, secciones, precios con uno o dos tamaños, extras y fichas con foto). Las explicaciones están arriba del propio fichero.
+- **Los platos y precios son de ejemplo** hasta tener la carta real: con `CARTA_DE_EJEMPLO = true` se muestra un aviso. Al poner la real, cambiarlo a `false`.
+- QR listo para imprimir: `KohTaoFront/public/qr-carta.svg` (apunta a `/menu`). Si se compra dominio, regenerarlo con la nueva dirección.
+- El horario solo aparece cuando `MODO_PREAPERTURA` es `false`.
