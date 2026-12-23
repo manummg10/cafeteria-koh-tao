@@ -1,7 +1,7 @@
 // Plugin de Vite: SEO generado desde src/config/negocio.js y src/config/empleo.js (únicas fuentes de datos).
 // - Inyecta en cada página: title, description, canonical, Open Graph / Twitter y datos estructurados (schema.org)
 // - Genera robots.txt y sitemap.xml en el build
-import { NEGOCIO, SEO, MODO_PREAPERTURA, mapaComoLlegarUrl } from '../src/config/negocio.js';
+import { NEGOCIO, SEO, mapaComoLlegarUrl } from '../src/config/negocio.js';
 import { EMPLEO, RUTA_EMPLEO, SEO_EMPLEO } from '../src/config/empleo.js';
 
 // Carta digital (/carta): página para el QR de las mesas
@@ -86,11 +86,8 @@ function datosPagina(rutaHtml) {
   if (rutaHtml.startsWith(RUTA_EMPLEO)) {
     return { ...SEO_EMPLEO, ruta: RUTA_EMPLEO, estructurados: oferta, dimensionesImagen: ['919', '1378'] };
   }
-  // En obras la portada es la oferta: al compartir el enlace principal se ve el cartel
-  if (MODO_PREAPERTURA) {
-    return { ...SEO_EMPLEO, ruta: '/', estructurados: [datosEstructurados(), ...oferta], dimensionesImagen: ['919', '1378'] };
-  }
-  return { ...SEO, ruta: '/', estructurados: [datosEstructurados()], dimensionesImagen: ['1200', '630'] };
+  // La portada es la web completa: vista previa de la cafetería (y la oferta en datos estructurados)
+  return { ...SEO, ruta: '/', estructurados: [datosEstructurados(), ...oferta], dimensionesImagen: ['1200', '630'] };
 }
 
 export default function seoPlugin() {

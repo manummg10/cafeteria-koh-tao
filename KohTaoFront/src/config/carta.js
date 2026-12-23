@@ -187,3 +187,25 @@ export const ALERGENOS_AVISO = {
   es: 'Si tienes alguna alergia o intolerancia, pregúntanos: te informamos de los alérgenos de cada producto.',
   en: 'If you have any allergy or intolerance, just ask: we will tell you the allergens in each product.',
 };
+
+// Recomendaciones de la portada ("Selección del mes"). etiquetas: dos palabras que lo describen.
+export const RECOMENDACIONES = [
+  {
+    nombre: 'Carrot cake',
+    descripcion: { es: 'Zanahoria, nueces y frosting de queso, hecha cada mañana por nuestra dueña.', en: 'Carrot, walnuts and cream cheese frosting, made every morning by our owner.' },
+    etiquetas: [{ es: 'Casera', en: 'Homemade' }, { es: 'Especiada', en: 'Spiced' }],
+    imagen: '/images/recomendacion-tartas.jpg',
+  },
+  {
+    nombre: '#KohTaoLatte',
+    descripcion: { es: 'Doble espresso, leche cremosa, coco y canela.', en: 'Double espresso, creamy milk, coconut and cinnamon.' },
+    etiquetas: [{ es: 'Tropical', en: 'Tropical' }, { es: 'Suave', en: 'Smooth' }],
+    imagen: null,
+  },
+  {
+    nombre: 'Avocado Toast',
+    descripcion: { es: 'Pan de masa madre, aguacate, huevo poché y semillas.', en: 'Sourdough, avocado, poached egg and seeds.' },
+    etiquetas: [{ es: 'Fresca', en: 'Fresh' }, { es: 'Completa', en: 'Hearty' }],
+    imagen: null,
+  },
+];
