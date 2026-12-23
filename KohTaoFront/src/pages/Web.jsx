@@ -150,7 +150,7 @@ function Ficha({ item, t }) {
 
 function Seccion({ seccion, t }) {
   return (
-    <section id={seccion.id} data-seccion className="scroll-mt-[124px] pt-12">
+    <section id={seccion.id} data-seccion data-revelar className="scroll-mt-[124px] pt-12">
       <header className="flex items-end justify-between gap-4 border-b border-[#f4ece1]/25 pb-3 mb-1">
         <h3 className="text-[19px] font-semibold tracking-[0.06em] uppercase text-[#d9a95b]">{t(seccion.titulo)}</h3>
         {seccion.subtitulo && <p className="text-sm font-medium text-[#f4ece1] text-right">{t(seccion.subtitulo)}</p>}
@@ -267,7 +267,7 @@ function Portada({ t }) {
         <source src="/videos/hero-cafeteria.mp4" type="video/mp4" />
       </video>
       <div className="absolute inset-0 bg-gradient-to-t from-[#16110c] via-[#16110c]/60 to-[#16110c]/20" />
-      <div className="relative w-full max-w-6xl mx-auto px-5 pb-16 sm:pb-24 pt-40">
+      <div data-revelar className="relative w-full max-w-6xl mx-auto px-5 pb-16 sm:pb-24 pt-40">
         {MODO_PREAPERTURA && (
           <span className="inline-block bg-[#6b7a5a]/45 border border-[#8fa07a]/40 text-[#cfd8c2] text-xs font-semibold tracking-[0.3em] uppercase px-3 py-1.5 mb-5">
             {t.ui.proxima}
@@ -296,7 +296,7 @@ function Esencia({ t }) {
   return (
     <section id="esencia" className="scroll-mt-16 bg-[#1d1610]">
       <div className="max-w-6xl mx-auto px-5 py-20 grid md:grid-cols-2 gap-12 items-center">
-        <div>
+        <div data-revelar>
           <h2 className="text-xs font-semibold tracking-[0.45em] uppercase text-[#8fa07a]">{t.ui.esenciaEtiqueta}</h2>
           <span aria-hidden="true" className="block w-12 h-px bg-[#c98f45] mt-4 mb-8" />
           <div className="flex flex-col gap-5 text-[17px] leading-relaxed text-[#f4ece1]/85">
@@ -304,7 +304,7 @@ function Esencia({ t }) {
           </div>
           <a href="#carta" className={`${botonOro} mt-10`}>{t.ui.verCarta}</a>
         </div>
-        <div className="relative max-w-md w-[calc(100%-12px)] mx-auto md:mx-0">
+        <div data-revelar style={{ "--retraso": "150ms" }} className="relative max-w-md w-[calc(100%-12px)] mx-auto md:mx-0">
           <div aria-hidden="true" className="absolute inset-0 border border-[#c98f45]/40 translate-x-3 translate-y-3" />
           <img src={imgEsencia} alt="" loading="lazy" className="relative w-full aspect-[4/5] object-cover" />
           <span className="absolute bottom-0 left-0 bg-[#16110c] px-5 py-3 font-script text-3xl text-[#d9a95b]">desde 2026</span>
@@ -318,14 +318,14 @@ function Recomendaciones({ t }) {
   return (
     <section aria-labelledby="titulo-recomendaciones" className="bg-[#16110c]">
       <div className="max-w-6xl mx-auto px-5 py-20">
-        <p className="text-xs tracking-[0.45em] uppercase text-[#8fa07a]">{t.ui.seleccion}</p>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 mt-3 mb-10">
+        <p data-revelar className="text-xs tracking-[0.45em] uppercase text-[#8fa07a]">{t.ui.seleccion}</p>
+        <div data-revelar className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 mt-3 mb-10">
           <h2 id="titulo-recomendaciones" className="text-3xl sm:text-4xl font-semibold text-[#f4ece1]">{t.ui.recomendaciones}</h2>
           <a href="#carta" className="text-sm font-semibold tracking-[0.15em] uppercase text-[#d9a95b] hover:text-[#f4ece1] shrink-0">{t.ui.verCarta}</a>
         </div>
         <ul className="grid gap-6 md:grid-cols-3">
           {RECOMENDACIONES.map((r, i) => (
-            <li key={i} className="border border-white/15 p-4 flex flex-col">
+            <li key={i} data-revelar style={{ "--retraso": `${i * 140}ms` }} className="border border-white/15 p-4 flex flex-col">
               <div className="aspect-[4/3] overflow-hidden bg-[radial-gradient(circle_at_30%_25%,#5a3b1f,#1c140d_70%)] flex items-center justify-center">
                 {r.imagen
                   ? <img src={r.imagen} alt={t(r.nombre)} loading="lazy" className="w-full h-full object-cover" />
@@ -352,7 +352,7 @@ function Carta({ t, idioma, activa, cartaVisible }) {
       <div className="relative overflow-hidden">
         <img src="/videos/hero-cafeteria-poster.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_35%] opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#16110c] via-[#16110c]/60 to-[#16110c]/20" />
-        <div className="relative max-w-3xl mx-auto px-5 pt-32 pb-10">
+        <div data-revelar className="relative max-w-3xl mx-auto px-5 pt-32 pb-10">
           <span className="inline-block bg-[#6b7a5a]/45 border border-[#8fa07a]/40 text-[#cfd8c2] text-xs font-semibold tracking-[0.3em] uppercase px-3 py-1.5">{t(DESTACADO.etiqueta)}</span>
           <div className="flex items-baseline justify-between gap-4 mt-3">
             <p className="text-3xl sm:text-4xl font-bold text-[#e7b36a]">{t(DESTACADO.titulo)}</p>
@@ -390,7 +390,7 @@ function Empleo({ t }) {
   if (!EMPLEO.activa) return null;
   return (
     <section aria-labelledby="titulo-empleo" className="px-5 pb-16">
-      <div className="max-w-3xl mx-auto bg-[#c98f45] text-[#2a1c10] px-6 py-8 flex flex-col sm:flex-row sm:items-center gap-5 justify-between">
+      <div data-revelar className="max-w-3xl mx-auto bg-[#c98f45] text-[#2a1c10] px-6 py-8 flex flex-col sm:flex-row sm:items-center gap-5 justify-between">
         <div className="flex gap-4 items-start">
           <Briefcase size={30} strokeWidth={1.5} className="shrink-0 mt-1" aria-hidden="true" />
           <div>
@@ -409,7 +409,7 @@ function Empleo({ t }) {
 function Visitanos({ t }) {
   return (
     <footer id="visitanos" className="scroll-mt-16 bg-[#0f0b07]">
-      <div className="max-w-6xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-10">
+      <div data-revelar className="max-w-6xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-10">
         <div>
           <h2 className="text-xs tracking-[0.45em] uppercase text-[#8fa07a]">{t.ui.visitanos}</h2>
           <div className="mt-8">
@@ -458,6 +458,17 @@ export default function Web() {
     document.documentElement.lang = idioma;
     localStorage.setItem('kohtao-idioma', idioma);
   }, [idioma]);
+
+  // Animación de entrada: cada bloque con data-revelar aparece al llegar a la pantalla
+  useEffect(() => {
+    const bloques = document.querySelectorAll('[data-revelar]');
+    if (!('IntersectionObserver' in window)) { bloques.forEach(b => (b.dataset.visto = '')); return; }
+    const observador = new IntersectionObserver(entradas => {
+      for (const e of entradas) if (e.isIntersecting) { e.target.dataset.visto = ''; observador.unobserve(e.target); }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    bloques.forEach(b => observador.observe(b));
+    return () => observador.disconnect();
+  }, []);
 
   // Sección de la carta visible: la última cuyo título ya ha pasado por debajo de la barra fija
   useEffect(() => {
