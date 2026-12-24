@@ -7,6 +7,9 @@
 // - precio: 2.2  ·  dos tamaños: [2.2, 3.4] (se ve "2,20 / 3,40")  ·  suplemento: '+0,50' con extra: true.
 // - marcas: 'recomendado' 👍, 'invierno' ❄️, 'verano' ☀️, 'casero' (obrador propio), 'vegano', 'sinGluten'.
 // - imagen: ruta en /public/images/ (p. ej. '/images/tarta-queso.webp') o null.
+//   Las de /images/ejemplo/ son fotos provisionales con licencia libre (ver CREDITOS.md en esa carpeta):
+//   cámbialas por fotos reales de los productos en cuanto las haya.
+// - Cada sección puede llevar imagen (foto ancha bajo el título) y encuadre (qué parte de la foto se ve).
 
 export const CARTA_DE_EJEMPLO = true;
 
@@ -18,11 +21,14 @@ export const DESTACADO = {
     en: 'Double espresso, creamy milk, a hint of coconut and cinnamon. Our nod to the island that gives us our name.',
   },
   precio: 3.9,
+  imagen: '/images/ejemplo/destacado.webp',
 };
 
 export const SECCIONES = [
   {
     id: 'cafes',
+    imagen: '/images/ejemplo/cafes.webp',
+    encuadre: '50% 55%',
     titulo: { es: 'Cafés', en: 'Coffee' },
     subtitulo: { es: 'Recién molido, cada mañana', en: 'Freshly ground every morning' },
     nota: { es: 'Precios: taza pequeña / grande', en: 'Prices: small / large cup' },
@@ -42,6 +48,8 @@ export const SECCIONES = [
   },
   {
     id: 'sin-cafe',
+    imagen: '/images/ejemplo/sin-cafe.webp',
+    encuadre: '50% 55%',
     titulo: '#NoCoffee',
     subtitulo: { es: 'Para los que no son de café', en: 'For non-coffee lovers' },
     items: [
@@ -65,6 +73,8 @@ export const SECCIONES = [
   },
   {
     id: 'tes',
+    imagen: '/images/ejemplo/tes.webp',
+    encuadre: '50% 50%',
     titulo: { es: 'Tés e infusiones', en: 'Tea & infusions' },
     subtitulo: { es: 'Una pausa sin prisa', en: 'A slow break' },
     items: [
@@ -79,6 +89,8 @@ export const SECCIONES = [
   },
   {
     id: 'frias',
+    imagen: '/images/ejemplo/frias.webp',
+    encuadre: '50% 60%',
     titulo: { es: 'Bebidas frías', en: 'Cold drinks' },
     subtitulo: { es: 'Refrescantes y caseras', en: 'Refreshing and homemade' },
     items: [
@@ -97,15 +109,17 @@ export const SECCIONES = [
     subtitulo: { es: 'Fruta natural, al momento', en: 'Fresh fruit, made to order' },
     tipo: 'fichas',
     items: [
-      { nombre: { es: 'Zumo de naranja', en: 'Orange juice' }, descripcion: { es: 'Naranja recién exprimida', en: 'Freshly squeezed orange' }, precio: [2.5, 3.5], etiqueta: 'Classic', imagen: null },
-      { nombre: 'Tropical', descripcion: { es: 'Mango, piña y maracuyá', en: 'Mango, pineapple and passion fruit' }, precio: 4.5, etiqueta: 'Koh Tao', imagen: null, marcas: ['recomendado'] },
-      { nombre: 'Red Energy', descripcion: { es: 'Fresa, plátano y naranja', en: 'Strawberry, banana and orange' }, precio: 4.5, etiqueta: 'Energy', imagen: null },
-      { nombre: 'Green Detox', descripcion: { es: 'Manzana, espinaca, pepino y jengibre', en: 'Apple, spinach, cucumber and ginger' }, precio: 4.8, etiqueta: 'Detox', imagen: null, marcas: ['vegano'] },
-      { nombre: { es: 'Batido de chocolate', en: 'Chocolate shake' }, descripcion: { es: 'Con nata', en: 'With whipped cream' }, precio: 4, etiqueta: { es: 'Batido', en: 'Shake' }, imagen: null },
+      { nombre: { es: 'Zumo de naranja', en: 'Orange juice' }, descripcion: { es: 'Naranja recién exprimida', en: 'Freshly squeezed orange' }, precio: [2.5, 3.5], etiqueta: 'Classic', imagen: '/images/ejemplo/zumo-naranja.webp' },
+      { nombre: 'Tropical', descripcion: { es: 'Mango, piña y maracuyá', en: 'Mango, pineapple and passion fruit' }, precio: 4.5, etiqueta: 'Koh Tao', imagen: '/images/ejemplo/zumo-tropical.webp', marcas: ['recomendado'] },
+      { nombre: 'Red Energy', descripcion: { es: 'Fresa, plátano y naranja', en: 'Strawberry, banana and orange' }, precio: 4.5, etiqueta: 'Energy', imagen: '/images/ejemplo/red-energy.webp' },
+      { nombre: 'Green Detox', descripcion: { es: 'Manzana, espinaca, pepino y jengibre', en: 'Apple, spinach, cucumber and ginger' }, precio: 4.8, etiqueta: 'Detox', imagen: '/images/ejemplo/green-detox.webp', marcas: ['vegano'] },
+      { nombre: { es: 'Batido de chocolate', en: 'Chocolate shake' }, descripcion: { es: 'Con nata', en: 'With whipped cream' }, precio: 4, etiqueta: { es: 'Batido', en: 'Shake' }, imagen: '/images/ejemplo/batido-chocolate.webp' },
     ],
   },
   {
     id: 'dulces',
+    imagen: '/images/ejemplo/dulces.webp',
+    encuadre: '50% 45%',
     titulo: { es: 'Tartas y dulces', en: 'Cakes & sweets' },
     subtitulo: { es: 'De nuestro obrador', en: 'Baked in-house' },
     bloques: [
@@ -133,6 +147,8 @@ export const SECCIONES = [
   },
   {
     id: 'tostadas',
+    imagen: '/images/ejemplo/tostadas.webp',
+    encuadre: '50% 50%',
     titulo: { es: 'Tostadas', en: 'Toasts' },
     subtitulo: { es: 'Media o entera', en: 'Half or whole' },
     nota: { es: 'Precios: media / entera', en: 'Prices: half / whole' },
@@ -171,6 +187,8 @@ export const SECCIONES = [
   },
   {
     id: 'salado',
+    imagen: '/images/ejemplo/salado.webp',
+    encuadre: '50% 45%',
     titulo: { es: 'Sándwiches y bagels', en: 'Sandwiches & bagels' },
     subtitulo: { es: 'Para el mediodía', en: 'For lunchtime' },
     items: [
@@ -200,12 +218,12 @@ export const RECOMENDACIONES = [
     nombre: '#KohTaoLatte',
     descripcion: { es: 'Doble espresso, leche cremosa, coco y canela.', en: 'Double espresso, creamy milk, coconut and cinnamon.' },
     etiquetas: [{ es: 'Tropical', en: 'Tropical' }, { es: 'Suave', en: 'Smooth' }],
-    imagen: null,
+    imagen: '/images/ejemplo/kohtao-latte.webp',
   },
   {
     nombre: 'Avocado Toast',
     descripcion: { es: 'Pan de masa madre, aguacate, huevo poché y semillas.', en: 'Sourdough, avocado, poached egg and seeds.' },
     etiquetas: [{ es: 'Fresca', en: 'Fresh' }, { es: 'Completa', en: 'Hearty' }],
-    imagen: null,
+    imagen: '/images/ejemplo/avocado-toast.webp',
   },
 ];

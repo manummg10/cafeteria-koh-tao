@@ -26,7 +26,7 @@ const UI = {
       'Seleccionamos un café de especialidad excelente para que tus mañanas y tus tardes aquí se conviertan en tu momento favorito del día.',
     ],
     seleccion: 'Selección del mes', recomendaciones: 'Recomendaciones',
-    ejemplo: 'Carta de ejemplo: los platos y precios definitivos se publicarán en la apertura.',
+    ejemplo: 'Carta de ejemplo: los platos, precios y fotos definitivos se publicarán en la apertura.',
     leyenda: 'Leyenda', precios: 'Precios en euros, IVA incluido.',
     empleoTitulo: '¿Quieres trabajar con nosotros?', empleoTexto: `Buscamos ${EMPLEO.puesto.toLowerCase()} con ganas de formar parte del equipo.`, empleoBoton: 'Ver la oferta',
     visitanos: 'Visítanos', ubicacion: 'Ubicación', horario: 'Horario', comoLlegar: 'Cómo llegar', proximamente: 'Próxima apertura. ¡Muy pronto!',
@@ -46,7 +46,7 @@ const UI = {
       'We choose an excellent specialty coffee so that your mornings and afternoons here become your favourite moment of the day.',
     ],
     seleccion: 'Selection of the month', recomendaciones: 'Recommendations',
-    ejemplo: 'Sample menu: final dishes and prices will be published when we open.',
+    ejemplo: 'Sample menu: final dishes, prices and photos will be published when we open.',
     leyenda: 'Key', precios: 'Prices in euros, VAT included.',
     empleoTitulo: 'Want to work with us?', empleoTexto: 'We are looking for waiting staff who want to be part of the team.', empleoBoton: 'See the job offer',
     visitanos: 'Visit us', ubicacion: 'Location', horario: 'Opening hours', comoLlegar: 'Get directions', proximamente: 'Opening soon!',
@@ -155,6 +155,12 @@ function Seccion({ seccion, t }) {
         <h3 className="text-[19px] font-semibold tracking-[0.06em] uppercase text-[#d9a95b]">{t(seccion.titulo)}</h3>
         {seccion.subtitulo && <p className="text-sm font-medium text-[#f4ece1] text-right">{t(seccion.subtitulo)}</p>}
       </header>
+      {seccion.imagen && (
+        <div className="relative mt-4 aspect-[16/7] overflow-hidden">
+          <img src={seccion.imagen} alt="" loading="lazy" className="w-full h-full object-cover" style={seccion.encuadre ? { objectPosition: seccion.encuadre } : undefined} />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#16110c]/70 via-transparent to-transparent" />
+        </div>
+      )}
       {seccion.nota && <p className="text-xs text-[#b9aa98] italic pt-2">{t(seccion.nota)}</p>}
       {seccion.tipo === 'fichas' ? (
         <ul className="grid gap-5 sm:grid-cols-2 pt-4">{seccion.items.map((item, i) => <Ficha key={i} item={item} t={t} />)}</ul>
@@ -350,7 +356,7 @@ function Carta({ t, idioma, activa, cartaVisible }) {
       <h2 id="titulo-carta" className="sr-only">{t.ui.nav.carta}</h2>
       {/* Destacado del mes */}
       <div className="relative overflow-hidden">
-        <img src="/videos/hero-cafeteria-poster.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_35%] opacity-45" />
+        <img src={DESTACADO.imagen || "/videos/hero-cafeteria-poster.webp"} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_45%] opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#16110c] via-[#16110c]/60 to-[#16110c]/20" />
         <div data-revelar className="relative max-w-3xl mx-auto px-5 pt-32 pb-10">
           <span className="inline-block bg-[#6b7a5a]/45 border border-[#8fa07a]/40 text-[#cfd8c2] text-xs font-semibold tracking-[0.3em] uppercase px-3 py-1.5">{t(DESTACADO.etiqueta)}</span>

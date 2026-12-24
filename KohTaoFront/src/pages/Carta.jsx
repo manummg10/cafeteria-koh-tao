@@ -8,13 +8,13 @@ import { DESARROLLADOR } from '../config/desarrollador';
 const IDIOMAS = ['es', 'en'];
 const UI = {
   es: {
-    saltar: 'Ir a la carta', ejemplo: 'Carta de ejemplo: los platos y precios definitivos se publicarán en la apertura.',
+    saltar: 'Ir a la carta', ejemplo: 'Carta de ejemplo: los platos, precios y fotos definitivos se publicarán en la apertura.',
     leyenda: 'Leyenda', visitanos: 'Visítanos', ubicacion: 'Ubicación', horario: 'Horario', comoLlegar: 'Cómo llegar',
     proximamente: 'Próxima apertura. ¡Muy pronto!', precios: 'Precios en euros, IVA incluido.', inicio: 'Inicio',
     categorias: 'Categorías de la carta', idioma: 'Idioma', desarrollada: 'Web desarrollada por',
   },
   en: {
-    saltar: 'Skip to menu', ejemplo: 'Sample menu: final dishes and prices will be published when we open.',
+    saltar: 'Skip to menu', ejemplo: 'Sample menu: final dishes, prices and photos will be published when we open.',
     leyenda: 'Key', visitanos: 'Visit us', ubicacion: 'Location', horario: 'Opening hours', comoLlegar: 'Get directions',
     proximamente: 'Opening soon!', precios: 'Prices in euros, VAT included.', inicio: 'Home',
     categorias: 'Menu categories', idioma: 'Language', desarrollada: 'Website by',
@@ -131,6 +131,12 @@ function Seccion({ seccion, t }) {
         <h2 className="text-[19px] font-semibold tracking-[0.06em] uppercase text-[#d9a95b]">{t(seccion.titulo)}</h2>
         {seccion.subtitulo && <p className="text-sm font-medium text-[#f4ece1] text-right">{t(seccion.subtitulo)}</p>}
       </header>
+      {seccion.imagen && (
+        <div className="relative mt-4 aspect-[16/7] overflow-hidden">
+          <img src={seccion.imagen} alt="" loading="lazy" className="w-full h-full object-cover" style={seccion.encuadre ? { objectPosition: seccion.encuadre } : undefined} />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#16110c]/70 via-transparent to-transparent" />
+        </div>
+      )}
       {seccion.nota && <p className="text-xs text-[#b9aa98] italic pt-2">{t(seccion.nota)}</p>}
 
       {seccion.tipo === 'fichas' ? (
